@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "energy-rag"
+version = "0.1.0"
+description = "Question answering over public-domain U.S. EIA Energy Explained pages, with SQL retrieval in DuckDB and a retrieval eval."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "duckdb>=1.1",
+    "numpy>=1.26",
+    "requests>=2.31",
+    "beautifulsoup4>=4.12",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+embed = ["sentence-transformers>=3.0"]
+claude = ["anthropic>=2.17"]
+app = ["streamlit>=1.35"]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+all = ["energy-rag[embed,claude,app,dev]"]
+
+[project.scripts]
+energy-rag = "energy_rag.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

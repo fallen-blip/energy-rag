@@ -1,0 +1,43 @@
+name: Pipeline
+
+# Runs the whole thing end to end on real EIA pages: ingest -> index -> eval -> sample answer.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "data/sources.csv"
+      - "eval/**"
+      - ".github/workflows/pipeline.yml"
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install (CPU-only PyTorch keeps the runner small)
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -e ".[embed]"
+      - name: Ingest
+        run: energy-rag ingest
+      - name: Index
+        run: energy-rag index
+      - name: Evaluate retrieval
+        run: |
+          energy-rag eval | tee eval-output.txt
+          { echo '## Retrieval eval'; echo '```'; cat eval-output.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Sample question
+        run: energy-rag ask "How does a photovoltaic cell make electricity?"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pipeline-output
+          path: |
+            data/processed/docs.jsonl
+            eval-output.txt

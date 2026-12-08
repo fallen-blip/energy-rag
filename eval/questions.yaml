@@ -1,0 +1,43 @@
+# Retrieval test set. Each question names the page that should answer it.
+# Draft: check each pairing on Saturday after the first ingest, then add a few harder ones.
+questions:
+  - question: How does a photovoltaic cell turn sunlight into electricity?
+    expected_url: https://www.eia.gov/energyexplained/solar/photovoltaics-and-electricity.php
+  - question: What are the main ways electricity is generated in power plants?
+    expected_url: https://www.eia.gov/energyexplained/electricity/how-electricity-is-generated.php
+  - question: How is electricity measured, and what is a kilowatt-hour?
+    expected_url: https://www.eia.gov/energyexplained/electricity/measuring-electricity.php
+  - question: What factors affect the price of electricity?
+    expected_url: https://www.eia.gov/energyexplained/electricity/prices-and-factors-affecting-prices.php
+  - question: How does electricity get from power plants to homes?
+    expected_url: https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php
+  - question: How are batteries and pumped storage used to store electricity for the grid?
+    expected_url: https://www.eia.gov/energyexplained/electricity/energy-storage-for-electricity-generation.php
+  - question: What is the difference between horizontal-axis and vertical-axis wind turbines?
+    expected_url: https://www.eia.gov/energyexplained/wind/types-of-wind-turbines.php
+  - question: What effects do wind turbines have on birds and the environment?
+    expected_url: https://www.eia.gov/energyexplained/wind/wind-energy-and-the-environment.php
+  - question: How does a tidal power plant generate electricity?
+    expected_url: https://www.eia.gov/energyexplained/hydropower/tidal-power.php
+  - question: What types of nuclear reactors are used in power plants?
+    expected_url: https://www.eia.gov/energyexplained/nuclear/nuclear-power-plants-types-of-reactors.php
+  - question: What are the steps of the nuclear fuel cycle?
+    expected_url: https://www.eia.gov/energyexplained/nuclear/the-nuclear-fuel-cycle.php
+  - question: How is coal mined and transported?
+    expected_url: https://www.eia.gov/energyexplained/coal/mining-and-transportation.php
+  - question: What is liquefied natural gas and why is natural gas liquefied?
+    expected_url: https://www.eia.gov/energyexplained/natural-gas/liquefied-natural-gas.php
+  - question: What affects natural gas prices?
+    expected_url: https://www.eia.gov/energyexplained/natural-gas/factors-affecting-natural-gas-prices.php
+  - question: How is hydrogen produced?
+    expected_url: https://www.eia.gov/energyexplained/hydrogen/production-of-hydrogen.php
+  - question: How do geothermal heat pumps heat and cool buildings?
+    expected_url: https://www.eia.gov/energyexplained/geothermal/geothermal-heat-pumps.php
+  - question: How is energy recovered from landfill gas?
+    expected_url: https://www.eia.gov/energyexplained/biomass/landfill-gas-and-biogas.php
+  - question: What is a renewable portfolio standard?
+    expected_url: https://www.eia.gov/energyexplained/renewable-sources/portfolio-standards.php
+  - question: What is a British thermal unit?
+    expected_url: https://www.eia.gov/energyexplained/units-and-calculators/british-thermal-units.php
+  - question: Which sources do greenhouse gas emissions come from?
+    expected_url: https://www.eia.gov/energyexplained/energy-and-the-environment/where-greenhouse-gases-come-from.php
