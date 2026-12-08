@@ -83,14 +83,12 @@ def fetch_html(url: str, raw_dir: Path, robots_cache: dict) -> str | None:
 
 
 def _clean(text: str) -> str:
-    return re.sub(r"\s+", " ", text).strip()
+    text = re.sub(r"\s+", " ", text)
+    return re.sub(r"\s+([,.;:!?)])", r"\1", text).strip()  # "cell ," -> "cell,"
 
 
 def _main_container(soup: BeautifulSoup):
-    """Find the element holding the article body.
-
-    TODO(Sat): confirm against a real EIA page and tighten this selector.
-    """
+    """Find the element holding the article body (checked on the live EIA pages, Dec 2026)."""
     for selector in ["main", "article", "#main-content", "#content", "div.main_col", "div.l-content"]:
         node = soup.select_one(selector)
         if node and len(node.get_text(" ", strip=True).split()) > 100:

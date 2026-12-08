@@ -1,10 +1,23 @@
 # ⚡ Energy RAG
 
+[![CI](https://github.com/fallen-blip/energy-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/fallen-blip/energy-rag/actions/workflows/ci.yml)
+[![Pipeline](https://github.com/fallen-blip/energy-rag/actions/workflows/pipeline.yml/badge.svg)](https://github.com/fallen-blip/energy-rag/actions/workflows/pipeline.yml)
+
 Ask plain-English questions about energy and get short answers with citations, grounded in the U.S. Energy Information Administration's public-domain [Energy Explained](https://www.eia.gov/energyexplained/) pages.
 
 Built as a small, end-to-end retrieval-augmented generation (RAG) project: scraping and cleaning, chunking, local embeddings, **vector search written in SQL on DuckDB**, a pluggable LLM, a Streamlit UI, and a **retrieval eval** that measures whether the right page comes back.
 
-<!-- TODO(Sat): add a screenshot of the Streamlit app here -->
+```text
+$ energy-rag ask "How does a photovoltaic cell make electricity?"
+Most relevant passage [1] (Photovoltaics and electricity - Photovoltaic cells):
+A photovoltaic (PV) cell, commonly called a solar cell, is a nonmechanical device that
+converts sunlight directly into electricity. ...
+
+Sources:
+  [1] 0.78  Photovoltaics and electricity - Photovoltaic cells
+  [2] 0.72  Solar explained - Solar photovoltaic systems
+  [3] 0.72  Photovoltaics and electricity - The flow of electricity in a solar cell
+```
 
 ## What it shows
 
@@ -13,7 +26,7 @@ Built as a small, end-to-end retrieval-augmented generation (RAG) project: scrap
 | Data engineering | Polite scraper (robots.txt, rate limit, cache), HTML cleaning into heading-aware sections, JSONL staging |
 | SQL | Vectors stored as `FLOAT[384]` in DuckDB; retrieval is one query with `array_cosine_similarity` and an optional topic filter |
 | GenAI | Grounded prompt with numbered sources, refusal when sources don't cover the question, swappable LLM (none / Ollama / Claude) |
-| Quality | Retrieval eval (hit@k, MRR) over a hand-written question set, unit tests, lint, GitHub Actions CI |
+| Quality | Retrieval eval (hit@k, MRR) over a hand-written question set, unit tests, lint, and two GitHub Actions workflows: fast offline tests, and the full pipeline on live EIA pages |
 
 ## How it works
 
@@ -46,12 +59,12 @@ LIMIT 5;
 ## Quickstart
 
 ```bash
-git clone https://github.com/<your-username>/energy-rag.git
+git clone https://github.com/fallen-blip/energy-rag.git
 cd energy-rag
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -e ".[embed,app,dev]"
 
-energy-rag ingest      # download and clean ~50 EIA pages (cached in data/raw)
+energy-rag ingest      # download and clean 51 EIA pages (cached in data/raw)
 energy-rag index       # chunk, embed, load into data/index.duckdb
 energy-rag ask "How does a photovoltaic cell make electricity?"
 energy-rag eval        # retrieval quality on eval/questions.yaml
@@ -70,11 +83,13 @@ By default answers are **retrieval only** (free, no API key): you get the best m
 - **hit@k**: share of questions where the expected page is in the top k chunks
 - **MRR**: mean reciprocal rank of the first chunk from the expected page
 
-| Setup | Questions | hit@1 | hit@5 | MRR |
-|---|---|---|---|---|
-| all-MiniLM-L6-v2, 1,200-char chunks | 20 | TODO | TODO | TODO |
+| Setup | Pages | Chunks | Questions | hit@1 | hit@5 | MRR |
+|---|---|---|---|---|---|---|
+| all-MiniLM-L6-v2, 1,200-char chunks, top 5 | 51 | 353 | 20 | 0.95 | 1.00 | 0.97 |
 
-<!-- TODO(Sat): fill from `energy-rag eval`; add a second row after one tuning change (chunk size or k). -->
+From the [Pipeline workflow](https://github.com/fallen-blip/energy-rag/actions/workflows/pipeline.yml), which runs ingest, index and eval on every change.
+
+These questions mostly paraphrase page titles, so this is an easy set: it proves the pipeline works end to end, not that retrieval is hard to beat. The one miss at rank 1 (grid batteries and pumped storage, found at rank 3) is the kind of question where several long pages overlap. The next step is a harder set written from page content, then comparing chunk sizes and hybrid search against it.
 
 ## Project layout
 
@@ -102,10 +117,12 @@ tests/          run offline in CI, no model downloads
 
 ## Roadmap
 
+- Harder eval set written from page content, not titles
 - Hybrid search: add BM25 keyword scores (DuckDB full-text search) and compare on the eval
 - Answer-level eval: check citations point to the expected page
 - Add EIA *Today in Energy* articles for more recent analysis
 - Dockerfile for one-command run
+- Screenshot of the Streamlit app
 
 ## Data and licence
 
