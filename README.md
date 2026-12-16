@@ -74,7 +74,7 @@ streamlit run app/streamlit_app.py
 By default answers are **retrieval only** (free, no API key): you get the best matching passage and its sources. To have a model write the answer, copy `.env.example` to `.env` and set `LLM_PROVIDER`:
 
 - `ollama`: free local model. Install [Ollama](https://ollama.com), then `ollama pull llama3.2`.
-- `openai`: any OpenAI-compatible chat API (OpenAI, Groq, GitHub Models, or a local vLLM / LM Studio server). Set `LLM_BASE_URL`, `LLM_MODEL` and `LLM_API_KEY`. Hosted APIs bill by usage.
+- `openai`: any OpenAI-compatible chat API (OpenAI, Groq, or a local vLLM / LM Studio server). Set `LLM_BASE_URL`, `LLM_MODEL` and `LLM_API_KEY`. Hosted APIs bill by usage.
 
 ## Evaluation
 

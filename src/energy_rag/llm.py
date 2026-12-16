@@ -28,7 +28,7 @@ class NoLLM:
 class OpenAICompatibleLLM:
     """Any server that speaks the OpenAI chat completions API.
 
-    Works with hosted APIs (OpenAI, Groq, Together, GitHub Models) and local servers
+    Works with hosted APIs (OpenAI, Groq, Together) and local servers
     (vLLM, LM Studio, llama.cpp). Only `requests` is needed, no vendor SDK.
     """
 
